@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunsy Welcome Flow v2 — Preview</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="email-styles.css">
+<style>
+  body {
+    margin: 0;
+    background: #e8e3dc;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  .page-header {
+    background: #0a2240;
+    color: #fff;
+    padding: 24px 32px;
+    text-align: center;
+  }
+  .page-header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+  .page-header p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #b9c6d8;
+  }
+  .email-section {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .email-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(60,50,40,0.55);
+    background: rgba(255,255,255,0.7);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .email-meta {
+    background: #fff;
+    border-radius: 14px 14px 0 0;
+    padding: 14px 20px;
+    border-bottom: 1px solid #ececec;
+    font-size: 13px;
+    color: #5a5a52;
+  }
+  .email-meta .subject { font-weight: 700; color: #1a1a1a; }
+  .email-meta .preheader { color: #888; font-size: 12px; margin-top: 2px; }
+  .email-wrap {
+    background: #fff;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -12px rgba(60,40,10,0.18), 0 2px 6px rgba(60,40,10,0.06);
+  }
+  .divider {
+    height: 1px;
+    background: transparent;
+    margin: 20px 0;
+  }
+  /* Fix wordmark to show text since we don't have the PNG accessible via HTTP */
+  .em-wordmark {
+    text-indent: 0 !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+    color: #0a2240 !important;
+    background: none !important;
+    width: auto !important;
+    height: auto !important;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+  }
+  .em-wordmark .dot {
+    display: inline !important;
+    color: #f59a25;
+  }
+  .em-footer .em-foot-word {
+    text-indent: 0 !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    color: #ffffff !important;
+    background: none !important;
+    width: auto !important;
+    height: auto !important;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Sunsy Welcome Flow v2 — Email Preview</h1>
+  <p>5-email educational arc &middot; no coupons &middot; scroll to review all emails</p>
+</div>
+
+<div id="root"></div>
+
+<script type="text/babel" src="email-shared.jsx"></script>
+<script type="text/babel" src="Email Flows/emails-v2.jsx"></script>
+<script type="text/babel">
+const EMAILS = [
+  {
+    id: "v2e1",
+    label: "01 &middot; Welcome (teaching frame) &middot; Day 0",
+    subject: "A short course on light, in five emails ☀️",
+    preheader: "Most of us were never taught about the bulbs in our houses. Let’s fix that.",
+    Component: EmailV2_1,
+  },
+  {
+    id: "v2e2",
+    label: "02 &middot; Lesson 1: Biology &middot; Day +2",
+    subject: "Lesson 1 — why we’re wired for sunlight",
+    preheader: "Your circadian rhythm runs on light. Here’s what indoor bulbs are missing.",
+    Component: EmailV2_2,
+  },
+  {
+    id: "v2e3",
+    label: "03 &middot; Lesson 2: Spectrum &middot; Day +3",
+    subject: "Lesson 2 — what ‘full spectrum’ actually means",
+    preheader: "Spectrum, CRI, TM-30. The three numbers worth knowing.",
+    Component: EmailV2_3,
+  },
+  {
+    id: "v2e4",
+    label: "04 &middot; Lesson 3: Flicker &middot; Day +5",
+    subject: "Lesson 3 — the hidden noise in your lights",
+    preheader: "The 120-Hz flicker most LEDs hide. What it does to you.",
+    Component: EmailV2_4,
+  },
+  {
+    id: "v2e5",
+    label: "05 &middot; Lesson 4: Practical guide &middot; Day +8",
+    subject: "Lesson 4 — a short field guide to using light",
+    preheader: "Cooler by day, warmer at night. A room-by-room cheat sheet.",
+    Component: EmailV2_5,
+  },
+];
+
+function PreviewApp() {
+  return (
+    <>
+      {EMAILS.map((email) => (
+        <div className="email-section" key={email.id}>
+          <div className="email-label" dangerouslySetInnerHTML={{ __html: email.label }} />
+          <div className="email-meta">
+            <div className="subject">{email.subject}</div>
+            <div className="preheader">{email.preheader}</div>
+          </div>
+          <div className="email-wrap">
+            <EmailShell>
+              <email.Component />
+            </EmailShell>
+          </div>
+          <div className="divider" />
+        </div>
+      ))}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<PreviewApp />);
+</script>
+</body>
+</html>

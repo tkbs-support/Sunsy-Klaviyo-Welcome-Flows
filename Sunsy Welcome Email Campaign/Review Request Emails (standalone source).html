@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunsy · Review Generation Flow</title>
+
+<!-- ext-resource-dependency: image URLs referenced as strings in JS code.
+     The bundler inlines each one and exposes it via window.__resources[id]. -->
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/2700k_hero_image.webp?v=1776688351&width=1200" data-resource-id="hero" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/2700k_a19_stylized.webp?v=1776688351&width=1200" data-resource-id="stylized2700" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/2700k_benefits.webp?v=1776688351&width=1200" data-resource-id="benefits" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/sunsy_shine_spectral_comparison.webp?v=1733066756&width=1400" data-resource-id="spectral" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/flicker_comparison_graphs.webp?v=1733066802&width=1400" data-resource-id="flicker" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/all_three_sunsy_shine_light_bulbs_lit_up_on_a_white_background_shwoing_thier_orange_white_and_blue_color_temperatures.webp?v=1737943307&width=1600" data-resource-id="allThree" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/photo_of_derek_and_malissa.webp?v=1732988308&width=900" data-resource-id="founders" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/Smooth_spectrum.webp?v=1733496659&width=1400" data-resource-id="spectrumSmooth" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/northern-forest.jpg?v=1739284980&width=1600" data-resource-id="northernForest" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/review_image_1.webp?v=1769185399&width=750" data-resource-id="review1" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/review_image_2.webp?v=1769185399&width=750" data-resource-id="review2" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/review_image_3.webp?v=1769185399&width=750" data-resource-id="review3" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/review_image_4.webp?v=1769185399&width=750" data-resource-id="review4" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/review_image_5.webp?v=1769185399&width=750" data-resource-id="review5" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/low_cri_fruit.webp?v=1739287281&width=640" data-resource-id="criLow" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/high_cri_fruit.webp?v=1739287281&width=640" data-resource-id="criHigh" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/pexels-thomas-richard-945930195-20094341_100x100_67ff2312-84ad-4fbd-9b89-d41668c3e8d0.webp?v=1736978244&width=100" data-resource-id="avGreg" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/pexels-pessoas-uem-503045317-16160861_100x100_29637b19-c4a9-4f4d-b49d-cc8acd60581a.webp?v=1736978244&width=100" data-resource-id="avRick" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/pexels-doquyen-1520760_100x100_e570f13b-623d-4f17-a991-0b82a1f7d027.webp?v=1736978244&width=100" data-resource-id="avLeah" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/pexels-godisable-jacob-226636-871495_100x100_fba96a64-1706-458d-836f-bd42c90ac02a.jpg?v=1736978244&width=100" data-resource-id="avKim" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/sun_icon_cce13a03-f1e0-48de-96ce-3008b0d49705.webp?v=1766677855&width=400" data-resource-id="badgeSun" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/flicker_icon_13e5a4ff-1dbc-45f7-9542-f662a30d4339.webp?v=1766677855&width=400" data-resource-id="badgeFlicker" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/mood_icon_aafbceaf-0882-4442-870f-9d0fd12cc2df.webp?v=1766677855&width=400" data-resource-id="badgeMood" />
+<meta name="ext-resource-dependency" content="https://sunsy.co/cdn/shop/files/eye_icon_62b9864d-ff36-4386-ad9a-27a57288e753.webp?v=1766677855&width=400" data-resource-id="badgeEye" />
+
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="email-styles.css" />
+
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #f0eee9;
+    color: var(--ink-800);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  #root { min-height: 100vh; }
+</style>
+
+<!-- Splash thumbnail (shown while the bundle unpacks; also the no-JS fallback) -->
+<template id="__bundler_thumbnail" data-bg-color="#f59a25">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#f59a25" />
+    <!-- Stylized sun -->
+    <circle cx="600" cy="400" r="160" fill="#fff8ec" />
+    <g stroke="#fff8ec" stroke-width="18" stroke-linecap="round">
+      <line x1="600" y1="140" x2="600" y2="200" />
+      <line x1="600" y1="600" x2="600" y2="660" />
+      <line x1="340" y1="400" x2="400" y2="400" />
+      <line x1="800" y1="400" x2="860" y2="400" />
+      <line x1="416" y1="216" x2="458" y2="258" />
+      <line x1="742" y1="542" x2="784" y2="584" />
+      <line x1="784" y1="216" x2="742" y2="258" />
+      <line x1="458" y1="542" x2="416" y2="584" />
+    </g>
+    <!-- Wordmark -->
+    <text x="600" y="740" text-anchor="middle"
+          font-family="Nunito, system-ui, sans-serif"
+          font-weight="900" font-size="68"
+          letter-spacing="-2"
+          fill="#fff8ec">sunsy.</text>
+  </svg>
+</template>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="email-shared.standalone.jsx"></script>
+<script type="text/babel" src="review-emails.jsx"></script>
+<script type="text/babel" src="review-app.jsx"></script>
+</body>
+</html>

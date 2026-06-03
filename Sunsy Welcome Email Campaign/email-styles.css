@@ -1,0 +1,410 @@
+/* ============================================================
+   Sunsy Welcome Emails — shared email body styles
+   These deliberately ape the look of the live storefront
+   (warm cream, sun orange, pill buttons, generous radii).
+   ============================================================ */
+
+/* Scope everything to .em so it doesn't leak into the canvas chrome */
+.em {
+  font-family: var(--font-body);
+  color: var(--ink-800);
+  background: var(--cream-50);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.em * { box-sizing: border-box; }
+.em p { margin: 0; }
+.em img { display: block; max-width: 100%; height: auto; }
+.em a { color: var(--sun-700); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Inbox preview chrome (what wraps each email) ---------- */
+.preview-chrome {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px -12px rgba(60, 40, 10, 0.18),
+              0 2px 6px rgba(60, 40, 10, 0.06);
+  overflow: hidden;
+}
+.preview-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ececec;
+  background: #fafaf7;
+  font-size: 13px;
+  color: #5a5a52;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+.preview-tab .sender-dot {
+  width: 30px; height: 30px;
+  border-radius: 999px;
+  background: var(--sun-500);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.preview-tab .meta { flex: 1; min-width: 0; }
+.preview-tab .meta .row1 { display: flex; gap: 8px; align-items: baseline; }
+.preview-tab .meta .sender { font-weight: 700; color: #1a1a1a; }
+.preview-tab .meta .when { margin-left: auto; font-size: 12px; color: #888; flex-shrink: 0; }
+.preview-tab .meta .subject {
+  font-weight: 600; color: #1a1a1a;
+  font-size: 13px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.preview-tab .meta .preheader {
+  color: #888; font-size: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- The email body ---------- */
+.em-body {
+  background: var(--cream-50);
+  color: var(--ink-800);
+}
+
+/* Top brand strip — mid-blue to match the new site's feature strip
+   sitting between the nav and the hero. */
+.em-bar {
+  background: var(--blue-500);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 16px;
+  letter-spacing: 0.01em;
+}
+
+/* Header w/ wordmark */
+.em-header {
+  background: var(--cream-50);
+  text-align: center;
+  padding: 28px 24px 12px;
+}
+.em-wordmark {
+  /* Real wordmark, served as a PNG (asset paths resolve relative to
+     this CSS file, so the same rule works from any folder depth). */
+  display: inline-block;
+  width: 132px;
+  height: 33px;
+  background: url("assets/sunsy-wordmark.png") center / contain no-repeat;
+  /* Hide the legacy text node so screen-reader/alt text still reads. */
+  text-indent: -9999px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+.em-wordmark .dot { display: none; }
+
+/* Section frame inside body */
+.em-section {
+  padding: 24px;
+}
+.em-section.tight { padding: 16px 24px; }
+
+/* Typography */
+.em h1.eh, .em h2.eh, .em h3.eh {
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.em h1.eh { font-size: 40px; font-weight: 900; }
+.em h2.eh { font-size: 30px; font-weight: 900; }
+.em h3.eh { font-size: 22px; font-weight: 800; }
+.em .eh-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.em .eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sun-700);
+}
+.em .lede {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+/* Pill CTA button */
+.em-cta {
+  display: inline-block;
+  background: var(--sun-500);
+  color: #ffffff !important;
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 17px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.6);
+  letter-spacing: 0.01em;
+}
+.em-cta.secondary {
+  background: transparent;
+  color: var(--sun-700) !important;
+  box-shadow: inset 0 0 0 2px var(--sun-500);
+}
+
+/* Coupon block */
+.em-coupon {
+  background: var(--bg-elevated);
+  border: 2px dashed var(--sun-400);
+  border-radius: 18px;
+  padding: 20px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.em-coupon .eyebrow { color: var(--sun-700); }
+.em-coupon .code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--ink-900);
+  letter-spacing: 0.08em;
+  background: var(--cream-100);
+  border-radius: 10px;
+  padding: 6px 14px;
+  display: inline-block;
+  margin: 4px auto 2px;
+}
+.em-coupon .fine { font-size: 12px; color: var(--warm-500); }
+
+/* Hero image */
+.em-hero {
+  width: 100%;
+  display: block;
+}
+.em-hero-wrap {
+  background: var(--cream-100);
+  overflow: hidden;
+}
+
+/* Benefit row */
+.em-benefit {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.em-benefit:last-child { border-bottom: none; }
+.em-benefit .emo {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+  padding-top: 2px;
+}
+.em-benefit .copy { flex: 1; }
+.em-benefit .copy strong { color: var(--ink-900); }
+.em-benefit .copy .t { font-weight: 800; font-family: var(--font-display); font-size: 16px; color: var(--ink-900); margin-bottom: 2px; }
+.em-benefit .copy .d { color: var(--ink-700); font-size: 14px; line-height: 1.5; }
+
+/* Color-temp pills */
+.ct-row { display: flex; gap: 10px; }
+.ct-pill {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.ct-pill .sw {
+  width: 36px; height: 36px;
+  border-radius: 999px;
+  margin: 0 auto 8px;
+  box-shadow: 0 0 16px var(--sw, var(--ct-2700k));
+  background: var(--sw, var(--ct-2700k));
+}
+.ct-pill .k { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--ink-900); }
+.ct-pill .n { font-size: 11px; color: var(--ink-700); margin-top: 2px; }
+
+/* Reviews */
+.em-review {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.em-review .stars { color: var(--sun-500); font-size: 14px; letter-spacing: 2px; }
+.em-review .quote { font-size: 15px; line-height: 1.55; color: var(--ink-800); }
+.em-review .who { display: flex; align-items: center; gap: 10px; padding-top: 4px; border-top: 1px solid var(--border); }
+.em-review .who img { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; }
+.em-review .who .nm { font-weight: 700; font-size: 14px; color: var(--ink-900); }
+.em-review .who .vc { font-size: 11px; color: var(--success); font-weight: 600; }
+
+/* Footer */
+.em-footer {
+  background: var(--navy-900);
+  color: #b9c6d8;
+  padding: 28px 24px 32px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.em-footer a { color: var(--sun-300); text-decoration: none; }
+.em-footer .em-foot-word {
+  display: inline-block;
+  width: 100px;
+  height: 26px;
+  background: url("assets/sunsy-wordmark-white.png") center / contain no-repeat;
+  text-indent: -9999px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  margin-bottom: 8px;
+}
+.em-footer .socials { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+.em-footer .socials a { font-size: 14px; }
+.em-footer .unsub { color: #7184a0; margin-top: 10px; }
+
+/* Comparison table */
+.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cmp th, .cmp td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.cmp th {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-900);
+  font-size: 12px;
+  background: var(--cream-100);
+}
+.cmp th:first-child, .cmp td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+.cmp .y { color: var(--success); font-weight: 800; }
+.cmp .n { color: #b8a387; font-weight: 700; }
+.cmp .sunsy-col { background: var(--sun-50); }
+
+/* Urgency banner */
+.em-urgent {
+  background: var(--ink-800);
+  color: var(--sun-200);
+  text-align: center;
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.em-urgent .red { color: var(--love); }
+
+/* Two-image side-by-side compare (CRI etc) */
+.em-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.em-compare .col { text-align: center; }
+.em-compare img { border-radius: 12px; width: 100%; }
+.em-compare .cap {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink-900);
+  margin-top: 6px;
+}
+.em-compare .cap .sub { display: block; font-size: 11px; color: var(--warm-500); font-weight: 600; }
+
+/* Trust row at bottom */
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--cream-100);
+  border-top: 1px solid var(--border);
+}
+.trust-row .ti { text-align: center; }
+.trust-row .ti .e { font-size: 20px; }
+.trust-row .ti .l { font-size: 10px; color: var(--ink-700); font-weight: 700; margin-top: 4px; line-height: 1.3; }
+
+/* ============================================================
+   DARK MODE PREVIEW
+   When .em.dark is applied (per Tweaks), redefine the brand CSS
+   variables inside the email scope. Because every inline style
+   in the email bodies references these tokens (var(--ink-700),
+   var(--cream-100), etc.), this automatically re-skins the whole
+   email — no per-selector overrides needed.
+   ============================================================ */
+.em.dark {
+  /* Deep navy backgrounds (cool slate, never warm) */
+  --cream-50:  #0a1626;   /* page bg */
+  --cream-100: #142133;   /* soft surface */
+  --cream-200: #1f2c40;
+  --cream-300: #2d3a52;
+  --bg:           #0a1626;
+  --bg-elevated:  #142133; /* cards, coupon, pills */
+  --bg-soft:      #142133;
+
+  /* Text — cool light tones, never warm beige */
+  --ink-700:   #b9c6d8;   /* secondary text */
+  --ink-800:   #e2eaf5;   /* primary text */
+  --ink-900:   #ffffff;   /* headlines */
+  --fg:        #e2eaf5;
+  --fg-muted:  #b9c6d8;
+  --fg-subtle: #8895ac;
+  --warm-500:  #8895ac;
+  --warm-400:  #6f7e96;
+
+  /* Borders — dark navy */
+  --border:        #1f2c40;
+  --border-strong: #2d3a52;
+
+  /* Brand accent still pops on dark; sun-tinted card surfaces stay warm
+     so orange tags / coupon dashes feel intentional rather than muddy. */
+  --sun-50:    #2a1d0d;
+  --sun-100:   #3a2613;
+  --sun-200:   #5a3a1c;
+
+  /* Mid-blue accent lightens a touch for legibility on the dark bg */
+  --blue-500: #4d8bb8;
+}
+
+/* Light-bg images (graphs, fruit comparison) get a soft bezel
+   so they don't look like floating white rectangles in dark mode. */
+.em.dark .em-hero-wrap {
+  background: #ffffff;
+  border: 1px solid #1f2c40;
+}
+
+/* Comparison table — sunsy column tints a bit warmer on dark */
+.em.dark .cmp .sunsy-col { background: #3a2613; }
+.em.dark .cmp .y { color: #6dd9a0; }
+.em.dark .cmp .n { color: #8895ac; }
+
+/* Top brand bar stays mid-blue; footer goes to deepest navy. */
+.em.dark .em-footer {
+  background: #050b16;
+}
+
+.em.dark a { color: var(--sun-300); }

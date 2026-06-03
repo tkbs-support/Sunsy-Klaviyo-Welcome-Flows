@@ -1,0 +1,196 @@
+/* ============================================================
+   Sunsy Design System — colors_and_type.css
+   Light that feels like sunlight.
+   ============================================================ */
+
+/* Google Fonts — flag: webfonts hosted via Google Fonts CDN.
+   - Nunito (display + wordmark, closest match to the chunky rounded
+     orange "sunsy" logo). Substitution to flag if a real licensed
+     font becomes available.
+   - Manrope (body — friendly modern sans).
+   - Newsreader (italic accent — used in editorial pull-quote moments
+     like "*Bringing Sunlight Inside*"). */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@1,300;1,400;1,500&display=swap");
+
+:root {
+  /* ---------- COLOR — Primary "Sun" ramp ---------- */
+  --sun-50:  #fff8ec;
+  --sun-100: #ffedc7;
+  --sun-200: #ffd989;
+  --sun-300: #ffc04a;
+  --sun-400: #fbab23;
+  --sun-500: #f59e0b;   /* brand / theme-color from <meta> */
+  --sun-600: #d97706;   /* hover */
+  --sun-700: #b45309;   /* press */
+  --sun-800: #92400e;
+  --sun-900: #6e2f0a;
+
+  /* Logo orange — matches the wordmark glyph fill */
+  --sunsy-logo: #f59a25;
+
+  /* ---------- COLOR — Warm neutrals (cream backgrounds) ---------- */
+  --cream-50:  #fffaf2;  /* page background */
+  --cream-100: #fdf3e3;
+  --cream-200: #f6e7cf;
+  --cream-300: #e8d4b0;
+  --warm-400:  #b8a387;
+  --warm-500:  #7a6a55;  /* fine-print / subtle text */
+
+  /* ---------- COLOR — Navy ink (May 2026 site refresh) ----------
+     The new sunsy.co uses a deep saturated navy for headings, body
+     text, and the footer — replacing the previous warm-brown ink.
+     --ink-* tokens are repointed here so any element that already
+     references them picks up the change automatically. */
+  --navy-900: #0a2240;   /* deepest — headings, footer bg */
+  --navy-800: #102a4c;   /* primary text */
+  --navy-700: #1e3a64;   /* secondary text */
+  --ink-700:   var(--navy-700);
+  --ink-800:   var(--navy-800);
+  --ink-900:   var(--navy-900);
+
+  /* ---------- COLOR — Sky / mid-blue (also new on the site) ----------
+     --blue-500 is the saturated mid-blue used in the compare section
+     background and small accents ("100% Guaranteed & Secure",
+     "You Pay" emphasis). --sky-* are the pale hero backgrounds. */
+  --blue-500: #1d6391;
+  --blue-600: #155479;
+  --sky-100: #eaf5fd;
+  --sky-200: #d6ebf7;
+  --sky-300: #b8dff5;
+  --sky-500: #3b82f6;
+  --sky-700: #1d4ed8;
+
+  /* ---------- COLOR — Color-temperature semantics ---------- */
+  --ct-2700k: #ffb866;   /* gentle sun, warmest */
+  --ct-4000k: #fff1d4;   /* soft daylight */
+  --ct-5700k: #cfe6ff;   /* real sunlight, coolest */
+
+  /* ---------- COLOR — Semantic ---------- */
+  --bg:           var(--cream-50);
+  --bg-elevated:  #ffffff;
+  --bg-soft:      var(--cream-100);
+  --fg:           var(--ink-800);
+  --fg-muted:     var(--ink-700);
+  --fg-subtle:    var(--warm-500);
+  --fg-on-sun:    #ffffff;        /* text on sun-500 */
+  --border:       #efe2c9;
+  --border-strong:#e6d2a8;
+  --accent:       var(--sun-500);
+  --accent-hover: var(--sun-600);
+  --accent-press: var(--sun-700);
+  --love:         #e85d4f;        /* "Customer love ❤️" */
+  --info:         var(--blue-500); /* secondary trust accent */
+  --success:      #2f9e6b;
+  --warning:      var(--sun-500);
+  --danger:       #d33a2c;
+
+  /* ---------- TYPE — Families ---------- */
+  --font-display: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent:  "Newsreader", "Iowan Old Style", "Georgia", serif;
+
+  /* ---------- TYPE — Scale ---------- */
+  --fs-xs:    12px;
+  --fs-sm:    14px;
+  --fs-base:  16px;
+  --fs-md:    18px;
+  --fs-lg:    20px;
+  --fs-xl:    24px;
+  --fs-2xl:   32px;
+  --fs-3xl:   40px;
+  --fs-4xl:   56px;
+  --fs-5xl:   72px;
+  --fs-hero:  96px;
+
+  /* ---------- TYPE — Line height / weight / tracking ---------- */
+  --lh-tight: 1.05;
+  --lh-snug:  1.2;
+  --lh-body:  1.55;
+  --lh-loose: 1.75;
+  --fw-reg:   400;
+  --fw-med:   500;
+  --fw-semi:  600;
+  --fw-bold:  700;
+  --fw-black: 900;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+
+  /* ---------- SPACING ---------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-8:  32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* ---------- RADII ---------- */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-2xl:  32px;
+  --r-pill: 999px;
+
+  /* ---------- SHADOWS — warm-tinted, low spread, never bluish ---------- */
+  --shadow-xs: 0 1px 2px rgba(122, 80, 20, 0.08);
+  --shadow-sm: 0 2px 6px rgba(122, 80, 20, 0.10);
+  --shadow-md: 0 10px 24px -8px rgba(122, 80, 20, 0.18);
+  --shadow-lg: 0 24px 48px -16px rgba(122, 80, 20, 0.24);
+  --shadow-glow: 0 0 32px rgba(245, 158, 11, 0.35);  /* the "lit bulb" glow */
+
+  /* ---------- MOTION ---------- */
+  --ease-out:  cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-med:  240ms;
+  --dur-slow: 480ms;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENTS — paste into a page and headings work.
+   ============================================================ */
+html { color: var(--fg); background: var(--bg); }
+body { font-family: var(--font-body); font-size: var(--fs-base); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: var(--fs-4xl); font-weight: var(--fw-black); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-3xl); font-weight: var(--fw-black); }
+h3 { font-size: var(--fs-2xl); font-weight: var(--fw-bold); }
+h4 { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+h5 { font-size: var(--fs-lg); font-weight: var(--fw-bold); }
+
+p  { margin: 0; color: var(--fg); }
+.lead  { font-size: var(--fs-lg); color: var(--fg-muted); line-height: var(--lh-body); }
+.small { font-size: var(--fs-sm); color: var(--fg-muted); }
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: var(--fw-bold);
+  color: var(--sun-700);
+}
+.accent-italic { font-family: var(--font-accent); font-style: italic; font-weight: 400; }
+em.accent      { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--ink-900); }
+
+a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent-press); }
+
+code, kbd, .mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}

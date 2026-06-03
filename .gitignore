@@ -1,0 +1,9 @@
+.claude/
+*.thumbnail
+.design-canvas.state.json
+Sunsy Welcome Email Campaign/scraps/
+Sunsy Welcome Email Campaign/uploads/
+
+# Root-level duplicates of assets/ files
+/2700k benefits.jpg
+/All_products.png
