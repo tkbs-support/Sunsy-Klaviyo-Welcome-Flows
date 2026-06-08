@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Manrope:wght@400;600;700&family=Newsreader:ital,wght@1,400&display=swap");
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { background:transparent; }
+.wrap {
+  width:460px;
+  background:#fffaf2;
+  padding:22px 26px 14px;
+  font-family:'Manrope',system-ui,sans-serif;
+}
+.wordmark { display:block; width:108px; height:auto; margin-bottom:16px; }
+.eyebrow {
+  font-family:'Manrope',sans-serif;
+  font-weight:700; font-size:12px; letter-spacing:0.12em;
+  text-transform:uppercase; color:#b45309;
+}
+h1 {
+  font-family:'Nunito',sans-serif; font-weight:900;
+  font-size:31px; line-height:1.08; letter-spacing:-0.02em;
+  color:#0a2240; margin-top:10px;
+}
+h1 i {
+  font-family:'Newsreader',Georgia,serif; font-style:italic;
+  font-weight:400; color:#d97706;
+}
+.subhead {
+  margin-top:12px; font-size:15px; line-height:1.5; color:#1e3a64;
+}
+/* curriculum card */
+.card {
+  margin-top:18px;
+  background:#ffffff; border:1px solid #efe2c9; border-radius:16px; overflow:hidden;
+}
+.row {
+  display:flex; align-items:center; gap:13px;
+  padding:13px 16px; border-bottom:1px solid #efe2c9; position:relative;
+}
+.row:last-child { border-bottom:none; }
+.row--now { background:#fdf3e3; }
+.num {
+  flex-shrink:0; width:24px; height:24px; border-radius:999px;
+  background:#fff8ec; color:#b45309;
+  font-family:'Nunito',sans-serif; font-weight:800; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+}
+.title { flex:1; font-size:14px; font-weight:600; color:#102a4c; line-height:1.25; }
+.now-tag {
+  flex-shrink:0; font-family:'Nunito',sans-serif; font-weight:800;
+  font-size:10px; letter-spacing:0.08em; color:#ffffff;
+  background:#f59e0b; padding:3px 9px; border-radius:999px;
+}
+/* founders */
+.founders {
+  margin-top:18px; display:flex; align-items:center; gap:12px;
+}
+.founders img {
+  flex-shrink:0; width:46px; height:46px; border-radius:999px; object-fit:cover;
+}
+.founders p { font-size:14px; line-height:1.45; color:#1e3a64; }
+.founders b { color:#0a2240; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="wordmark" src="https://d3k81ch9hvuctc.cloudfront.net/company/Ukdtvw/images/2ccee9be-96b2-469f-871c-92eaead54550.png" alt="sunsy"/>
+  <div class="eyebrow">&#9728;&#65039; YOU&rsquo;RE IN</div>
+  <h1>Welcome, <i>Sun lover.</i></h1>
+  <p class="subhead">Your welcome email is already glowing up your inbox. Here&rsquo;s the short course you just signed up for:</p>
+
+  <div class="card">
+    <div class="row row--now">
+      <div class="num">1</div>
+      <div class="title">Welcome &mdash; the highlight reel</div>
+      <div class="now-tag">NOW</div>
+    </div>
+    <div class="row">
+      <div class="num">2</div>
+      <div class="title">Why we&rsquo;re wired for sunlight</div>
+    </div>
+    <div class="row">
+      <div class="num">3</div>
+      <div class="title">What &ldquo;full spectrum&rdquo; really means</div>
+    </div>
+    <div class="row">
+      <div class="num">4</div>
+      <div class="title">The hidden flicker in your lights</div>
+    </div>
+    <div class="row">
+      <div class="num">5</div>
+      <div class="title">A field guide to using light</div>
+    </div>
+  </div>
+
+  <div class="founders">
+    <img src="https://sunsy.co/cdn/shop/files/photo_of_derek_and_malissa.webp?v=1732988308&width=900" alt="Derek and Malissa"/>
+    <p>Keep an eye on your inbox &mdash; <b>Derek &amp; Malissa</b> wrote you a note to kick things off. &#9728;&#65039;</p>
+  </div>
+</div>
+</body>
+</html>

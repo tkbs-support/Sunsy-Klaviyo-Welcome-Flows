@@ -70,7 +70,7 @@ function PreviewTab({ subject, preheader, when }) {
 }
 
 // --- Reusable email pieces ----------------------------------------
-function EmailBar({ children = "🚚 Free shipping · 60-day risk-free trial · 3-year warranty" }) {
+function EmailBar({ children = "🚚 Free shipping · ↩️ 60-day risk-free trial · 🛡️ 3-year warranty" }) {
   return <div className="em-bar">{children}</div>;
 }
 

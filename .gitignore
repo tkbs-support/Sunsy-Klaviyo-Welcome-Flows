@@ -7,3 +7,6 @@ Sunsy Welcome Email Campaign/uploads/
 # Root-level duplicates of assets/ files
 /2700k benefits.jpg
 /All_products.png
+
+# Generated render PNGs — sources are the .html in assets-src; finals are hosted on Klaviyo CDN
+Sunsy Welcome Email Campaign/assets-src/*.png

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunsy — Welcome Pop-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --sun-50:#fff8ec; --sun-100:#ffedc7; --sun-200:#ffd989; --sun-300:#ffc04a;
+  --sun-400:#fbab23; --sun-500:#f59e0b; --sun-600:#d97706; --sun-700:#b45309;
+  --sunsy-logo:#f59a25;
+  --cream-50:#fffaf2; --cream-100:#fdf3e3; --cream-200:#f6e7cf; --warm-500:#7a6a55;
+  --navy-900:#0a2240; --navy-800:#102a4c; --navy-700:#1e3a64;
+  --ink-700:var(--navy-700); --ink-800:var(--navy-800); --ink-900:var(--navy-900);
+  --blue-500:#1d6391;
+  --border:#efe2c9;
+  --font-display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-accent:"Newsreader","Iowan Old Style","Georgia",serif;
+  --shadow-lg:0 24px 48px -16px rgba(122,80,20,.34);
+  --glow:0 0 38px rgba(245,158,11,.42);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font-body);
+  color:var(--ink-800);
+  /* A faux "website" behind the popup so the overlay reads in context */
+  background:
+    radial-gradient(1200px 600px at 70% -10%, #fff3da 0%, transparent 60%),
+    linear-gradient(180deg,#fffdf8 0%, #fbf3e6 100%);
+  min-height:100%;
+}
+
+/* ---- faux site chrome (so this graphic shows the popup IN context) ---- */
+.page{filter:saturate(.96);}
+.page-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 6vw;border-bottom:1px solid var(--border);
+}
+.page-nav .wm{width:118px;height:30px;background:url("assets/sunsy-wordmark.png") left center/contain no-repeat;}
+.page-nav ul{list-style:none;display:flex;gap:28px;font-weight:600;font-size:14px;color:var(--ink-700)}
+.page-nav ul li:last-child{color:var(--sun-700)}
+.page-hero{padding:7vh 6vw;max-width:680px}
+.page-hero .eyebrow{color:var(--sun-700);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.page-hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.02em;color:var(--ink-900);margin-top:14px}
+.page-hero h1 i{font-family:var(--font-accent);font-style:italic;font-weight:400;color:var(--sun-600)}
+.page-hero p{margin-top:18px;font-size:18px;color:var(--ink-700);max-width:520px}
+
+/* ---- overlay / scrim ---- */
+.scrim{
+  position:fixed;inset:0;background:rgba(10,34,64,.55);
+  backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;
+  animation:fade .35s ease both;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---- the popup card ---- */
+.pop{
+  position:relative;width:min(880px,100%);
+  background:var(--cream-50);
+  border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  display:grid;grid-template-columns:1fr 1fr;
+  animation:rise .5s var(--ease-spring) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+
+.pop__close{
+  position:absolute;top:14px;right:16px;z-index:5;
+  width:34px;height:34px;border-radius:999px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.7);color:var(--ink-700);
+  font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
+  transition:transform .15s, background .15s;
+}
+.pop__close:hover{background:#fff;transform:rotate(90deg)}
+
+/* left: glowing bulb panel */
+.pop__art{
+  position:relative;
+  background:
+    radial-gradient(120% 90% at 50% 28%, #fff4d9 0%, #ffe6b4 38%, #f7d28f 70%, #eabf76 100%);
+  display:flex;align-items:center;justify-content:center;
+  min-height:440px;overflow:hidden;
+}
+.pop__art::after{
+  /* soft sun rays */
+  content:"";position:absolute;inset:-40%;
+  background:repeating-conic-gradient(from 0deg at 50% 40%, rgba(255,255,255,.32) 0deg 6deg, transparent 6deg 18deg);
+  mix-blend-mode:soft-light;opacity:.7;animation:spin 60s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop__bulb{
+  position:relative;z-index:2;width:78%;max-width:300px;
+  filter:drop-shadow(0 14px 26px rgba(180,83,9,.35));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pop__artcap{
+  position:absolute;left:0;right:0;bottom:20px;z-index:3;text-align:center;
+  font-family:var(--font-accent);font-style:italic;font-size:16px;color:#7a4a12;
+  padding:0 28px;line-height:1.4;
+}
+
+/* right: content */
+.pop__body{padding:38px 40px 32px;display:flex;flex-direction:column;}
+.pop__wm{width:108px;height:28px;background:url("assets/sunsy-wordmark.png") left center/contain no-repeat;margin-bottom:18px}
+.pop__eyebrow{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-700)}
+.pop__h{font-family:var(--font-display);font-weight:900;font-size:33px;line-height:1.07;letter-spacing:-.02em;color:var(--ink-900);margin-top:10px}
+.pop__h i{font-family:var(--font-accent);font-style:italic;font-weight:400;color:var(--sun-600)}
+.pop__sub{margin-top:14px;font-size:15.5px;line-height:1.55;color:var(--ink-700)}
+.pop__sub b{color:var(--ink-900)}
+
+.pop__form{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.pop__input{
+  width:100%;font-family:var(--font-body);font-size:15px;
+  padding:15px 18px;border-radius:14px;border:1.5px solid var(--border);
+  background:#fff;color:var(--ink-900);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.pop__input::placeholder{color:#a99b85}
+.pop__input:focus{border-color:var(--sun-400);box-shadow:0 0 0 4px rgba(251,171,35,.18)}
+.pop__cta{
+  width:100%;cursor:pointer;border:none;
+  font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;
+  background:var(--sun-500);padding:16px 24px;border-radius:999px;
+  box-shadow:0 8px 18px -6px rgba(245,158,11,.7);
+  transition:transform .12s,background .15s,box-shadow .15s;
+}
+.pop__cta:hover{background:var(--sun-600);transform:translateY(-1px);box-shadow:0 12px 22px -6px rgba(245,158,11,.75)}
+.pop__cta:active{transform:translateY(0)}
+
+.pop__trust{
+  margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px;
+  font-size:12px;font-weight:600;color:var(--ink-700);
+}
+.pop__trust span{display:inline-flex;align-items:center;gap:5px}
+.pop__decline{
+  margin-top:16px;background:none;border:none;cursor:pointer;
+  font-family:var(--font-body);font-size:12.5px;color:#a99b85;text-decoration:underline;
+  text-underline-offset:3px;align-self:flex-start;
+}
+.pop__decline:hover{color:var(--warm-500)}
+.pop__fine{margin-top:12px;font-size:11px;color:var(--warm-500);line-height:1.5}
+.pop__err{color:#d33a2c;font-size:12.5px;font-weight:600;min-height:0;display:none}
+.pop__err.show{display:block}
+
+/* ---- success state ---- */
+.pop__body.is-success .show-capture{display:none}
+.success{display:none}
+.pop__body.is-success .success{display:flex;flex-direction:column;animation:fade .4s ease both}
+
+/* curriculum preview — mirrors the 5-email arc */
+.curr{margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.curr__row{display:flex;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid var(--border);font-size:13.5px}
+.curr__row:last-child{border-bottom:none}
+.curr__row .n{flex-shrink:0;width:22px;height:22px;border-radius:999px;background:var(--sun-50);color:var(--sun-700);font-family:var(--font-display);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.curr__row .t{color:var(--ink-800);font-weight:600}
+.curr__row.live{background:var(--sun-50)}
+.curr__row.live .t{color:var(--ink-900)}
+.curr__row .tag{margin-left:auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--sun-700)}
+
+.tagline{
+  margin-top:18px;font-family:var(--font-accent);font-style:italic;font-size:17px;
+  color:var(--ink-700);line-height:1.45;text-align:center;
+}
+.success .founders{
+  margin-top:16px;display:flex;align-items:center;gap:11px;
+  font-size:13.5px;color:var(--ink-700);line-height:1.45;
+}
+.success .founders img{width:46px;height:46px;border-radius:999px;object-fit:cover;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px rgba(122,80,20,.18)}
+.success .founders b{color:var(--ink-900)}
+
+/* ---- responsive ---- */
+@media (max-width:680px){
+  .pop{grid-template-columns:1fr;width:min(420px,100%)}
+  .pop__art{min-height:190px;order:-1}
+  .pop__bulb{max-width:165px;width:55%}
+  .pop__artcap{display:none}
+  .pop__body{padding:28px 26px 26px}
+  .pop__h{font-size:27px}
+  .page-hero{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== faux site behind the popup (context only) ===== -->
+<div class="page" aria-hidden="true">
+  <nav class="page-nav">
+    <div class="wm"></div>
+    <ul><li>Shop</li><li>The Science</li><li>Reviews</li><li>Our Story</li><li>Cart (0)</li></ul>
+  </nav>
+  <header class="page-hero">
+    <span class="eyebrow">Full-spectrum light bulbs</span>
+    <h1>Light that feels like <i>sunlight.</i></h1>
+    <p>Warm, true, flicker-free light engineered to mimic the full spectrum of the Sun — in any lamp in your house.</p>
+  </header>
+</div>
+
+<!-- ===== POPUP ===== -->
+<div class="scrim" id="scrim">
+  <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popHeading">
+    <button class="pop__close" id="closeBtn" aria-label="Close">&times;</button>
+
+    <!-- left art panel -->
+    <div class="pop__art">
+      <img class="pop__bulb"
+           src="https://sunsy.co/cdn/shop/files/2700k_hero_image.webp?v=1776688351&width=1200"
+           alt="Sunsy Shine bulb glowing like a little sun" />
+      <div class="pop__artcap">"The Sun doesn't flicker. Neither should your lights."</div>
+    </div>
+
+    <!-- right content panel -->
+    <div class="pop__body" id="popBody">
+
+      <div class="pop__wm" aria-label="sunsy"></div>
+
+      <!-- CAPTURE STATE -->
+      <div class="show-capture">
+        <span class="pop__eyebrow">Welcome to Sunsy</span>
+        <h2 class="pop__h" id="popHeading">Most of us have never been <i>taught about light.</i></h2>
+        <p class="pop__sub">Join <b>8,000+ Sun lovers</b> and we'll fix that. Five short emails on what sunlight does for your body, the science most bulbs hope you never learn, and how to use light in your home.</p>
+
+        <form class="pop__form" id="popForm" novalidate>
+          <input class="pop__input" id="emailInput" type="email" inputmode="email"
+                 placeholder="you@email.com" aria-label="Email address" autocomplete="email" />
+          <div class="pop__err" id="emailErr">Please enter a valid email.</div>
+          <button class="pop__cta" type="submit">Teach me about light →</button>
+        </form>
+
+        <div class="pop__trust">
+          <span>🚚 Free US shipping</span>
+          <span>↩️ 60-day returns</span>
+          <span>🛡️ 3-yr warranty</span>
+        </div>
+
+        <p class="pop__fine">No coupons, no spam — just the good stuff about light. Unsubscribe anytime.</p>
+        <button class="pop__decline" id="declineBtn" type="button">No thanks, I'll stay in the dark</button>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="success">
+        <span class="pop__eyebrow">☀️ You're in</span>
+        <h2 class="pop__h">Welcome, <i>Sun lover.</i></h2>
+        <p class="pop__sub">Lesson 1 is on its way to your inbox right now. Here's the short course you just signed up for:</p>
+
+        <div class="curr">
+          <div class="curr__row live">
+            <span class="n">1</span><span class="t">Welcome — the highlight reel</span><span class="tag">Now</span>
+          </div>
+          <div class="curr__row"><span class="n">2</span><span class="t">Why we're wired for sunlight</span></div>
+          <div class="curr__row"><span class="n">3</span><span class="t">What "full spectrum" really means</span></div>
+          <div class="curr__row"><span class="n">4</span><span class="t">The hidden flicker in your lights</span></div>
+          <div class="curr__row"><span class="n">5</span><span class="t">A field guide to using light</span></div>
+        </div>
+
+        <div class="founders">
+          <img src="https://sunsy.co/cdn/shop/files/photo_of_derek_and_malissa.webp?v=1732988308&width=900" alt="Derek and Malissa" />
+          <div>Keep an eye on your inbox — <b>Derek &amp; Malissa</b> wrote you a note to kick things off. ☀️</div>
+        </div>
+
+        <a class="pop__cta" href="https://sunsy.co/products/shine-full-spectrum-light-bulb"
+           style="text-align:center;text-decoration:none;display:block;margin-top:20px">Or skip ahead — shop Shine →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var scrim   = document.getElementById('scrim');
+  var body    = document.getElementById('popBody');
+  var form    = document.getElementById('popForm');
+  var email   = document.getElementById('emailInput');
+  var err     = document.getElementById('emailErr');
+  var close   = document.getElementById('closeBtn');
+  var decline = document.getElementById('declineBtn');
+
+  function dismiss(){ scrim.style.display = 'none'; }
+  close.addEventListener('click', dismiss);
+  decline.addEventListener('click', dismiss);
+  scrim.addEventListener('click', function(e){ if(e.target === scrim) dismiss(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if(!ok){ err.classList.add('show'); email.focus(); return; }
+    err.classList.remove('show');
+    body.classList.add('is-success');   // swap to the welcome state → mirrors Email 1
+  });
+})();
+</script>
+</body>
+</html>
